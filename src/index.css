@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  /* Primitive Colors */
+  --color-obsidian: #0B0E14;
+  --color-eclipse: #161B22;
+  --color-cyber-lime: #CCFF00;
+  --color-nebula-purple: #8A2BE2;
+  --color-silver-mist: #94A3B8;
+  --color-electric-blue: #00F0FF;
+  --color-starlight-silver: rgba(203, 213, 225, 0.2);
+
+  --color-arctic-bg: #F0F4F8;
+  --color-panel-white: #FFFFFF;
+  --color-navy: #0F172A;
+  --color-slate: #475569;
+  --color-electric: #0070FF;
+  --color-cyan: #00F0FF;
+  --color-light-border: #E2E8F0;
+
+  --font-display: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Semantic Theme Colors (Mapped to Variables) */
+  --color-main: var(--bg-main);
+  --color-card: var(--bg-card);
+  --color-heading: var(--text-main);
+  --color-muted: var(--text-muted);
+  --color-border: var(--border-color);
+  
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-accent-tertiary: var(--accent-tertiary);
+}
+
+:root {
+  /* Dark Mode (Default) */
+  color-scheme: dark;
+  --bg-main: var(--color-obsidian);
+  --bg-card: var(--color-eclipse);
+  --text-main: #FFFFFF;
+  --text-muted: var(--color-silver-mist);
+  --border-color: rgba(255, 255, 255, 0.05); /* border-white/5 equivalent */
+  
+  --accent-primary: var(--color-cyber-lime);
+  --accent-secondary: var(--color-nebula-purple);
+  --accent-tertiary: var(--color-electric-blue);
+  
+  --glass-bg: rgba(22, 27, 34, 0.8);
+}
+
+:root.light {
+  /* Light Mode Overrides */
+  color-scheme: light;
+  --bg-main: var(--color-arctic-bg);
+  --bg-card: var(--color-panel-white);
+  --text-main: var(--color-navy);
+  --text-muted: var(--color-slate);
+  --border-color: var(--color-light-border);
+  
+  --accent-primary: var(--color-electric);
+  --accent-secondary: var(--color-cyan);
+  --accent-tertiary: var(--color-navy);
+  
+  --glass-bg: rgba(255, 255, 255, 0.8);
+}
+
+@utility glass-nav {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color);
+}
+
+@utility cyber-gradient {
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+}
+
+@utility radial-grid {
+  background-image: radial-gradient(circle at center, var(--border-color) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(circle at center, black 40%, transparent 70%);
+}
+
+@layer base {
+  body {
+    @apply bg-main text-muted font-display antialiased;
+    transition: background-color 0.3s, color 0.3s;
+  }
+}
